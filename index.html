@@ -84,7 +84,7 @@ svg{display:block}
 .onl{background:var(--fir);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
 .onl div{flex:1 1 260px}.onl a{text-decoration:none}
 </style>
-<section class="band onl"><div><h2>Jeder am eigenen Handy</h2><p style="margin-top:6px">17 Spiele für 2 bis 8 Handys: die Quizshow Blitzbirne mit über 700 Fragen, Kritzelkiste, Wer bin ich, Memory, Mau-Mau und mehr. Raum öffnen, QR-Code scannen, los.</p></div><a class="btn" href="online.html">Online spielen</a></section>
+<section class="band onl"><div><h2>Jeder am eigenen Handy</h2><p style="margin-top:6px">17 Spiele für 2 bis 8 Handys: die Quizshow Blitzbirne mit über 900 Fragen in drei Stufen, Kritzelkiste, Wer bin ich, Memory, Mau-Mau und mehr. Raum öffnen, QR-Code scannen, los.</p></div><a class="btn" href="online.html">Online spielen</a></section>
 <section class="band shelf">
 <h2>Sucht euch ein Spiel aus</h2>
 <p class="sub">Die Regeln stehen kurz bei jedem Spiel dabei.</p>
@@ -383,13 +383,13 @@ eher:{t:'Wer würde eher?',s:'Auf drei zeigen alle auf eine Person.',c:'#2f5fe0'
 
 stadt:{t:'Stadt Land Quatsch',s:'Zettel, Stift und ziemlich schräge Kategorien.',c:'#c9efdc',i:'#16382c',min:2,
  art:art('<path d="M36 14h84v106H36z" fill="#0002" transform="rotate(-6 78 60) translate(5 5)"/><g transform="rotate(-6 78 60)"><path d="M36 10h84v110H36z" fill="#fff"/><path d="M36 10h84v14H36z" fill="#e0243c"/><path d="M48 62h60M48 78h60M48 94h42" stroke="#9fc9e8" stroke-width="4" stroke-linecap="round"/><path d="M52 58q8-14 14-2t14-6M52 76q6-10 12 0t12 0 12-4" fill="none" stroke="#2b62e3" stroke-width="4" stroke-linecap="round"/></g><circle cx="122" cy="40" r="27" fill="#ffd23f"/><path d="M130 14a27 27 0 0 1 0 52 40 40 0 0 0 0-52z" fill="#0002"/><text x="122" y="55" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="40" fill="#3a1220">S</text>'),
- how:['Jeder braucht Zettel und Stift. Ihr bekommt einen Buchstaben und fünf Kategorien.','Wer zuerst alles hat, ruft Stopp und tippt auf den Knopf. Die anderen haben noch 10 Sekunden.','Vorlesen und zählen: 10 Punkte pro Wort, 5 bei doppelten, 20 wenn nur einer etwas hat.'],
+ how:['Das hier ist die Version mit Zettel und Stift. Zum Tippen am eigenen Handy geht es <a href="online.html" style="font-weight:800">hier zur Online-Version</a>.','Ihr bekommt einen Buchstaben und fünf Kategorien.','Wer zuerst alles hat, ruft Stopp und tippt auf den Knopf. Die anderen haben noch 10 Sekunden.','Vorlesen und zählen: 10 Punkte pro Wort, 5 bei doppelten, 20 wenn nur einer etwas hat.'],
  opts:[{k:'m',l:'Kategorien',v:[[0,'Klassisch'],[1,'Gemischt'],[2,'Nur Quatsch']],d:1}],
  start(o){S.g={step:'ready',o:{...o},r:S.g?.r||1};this.neu(S.g)},
  pool:g=>[[0,10],[0,STADT.length],[10,STADT.length]][g.o.m],
  neu(g){const[a,z]=this.pool(g);g.l='ABDEFGHIJKLMNOPRSTUVWZ'[draw('abc',22)];g.k=shuffle([...Array(z-a).keys()].map(i=>i+a)).slice(0,5)},
  v(g){const ks=x=>`<ul class="list">${g.k.map((k,i)=>`<li><span>${STADT[k]}</span>${x?`<button data-a="swap" data-v="${i}">Tauschen</button>`:''}</li>`).join('')}</ul>`;
-  if(g.step==='ready')return `<h2>Runde ${g.r}</h2><p class="big">Schreibt euch die fünf Kategorien auf. Der Buchstabe kommt danach.</p>${ks(1)}${end(b('go','Buchstabe zeigen'))}`;
+  if(g.step==='ready')return `<h2>Runde ${g.r}</h2><p class="big">Schreibt euch die fünf Kategorien auf. Der Buchstabe kommt danach.</p>${ks(1)}<p>Lieber am eigenen Handy tippen? <a href="online.html" style="font-weight:800">Online spielen</a></p>${end(b('go','Buchstabe zeigen'))}`;
   if(g.step==='play')return `<div class="letter">${g.l}</div>${ks()}${end(b('stop','Stopp, ich bin fertig!'))}`;
   if(g.step==='ten')return `<h2>Noch 10 Sekunden für die anderen!</h2><div class="count" id="clk">10</div>`;
   return `<h2>Stifte weg!</h2><p class="big">Lest reihum vor und zählt zusammen: 10 pro Wort, 5 bei doppelten, 20 wenn nur einer etwas hat. Wer hat die Runde mit „${g.l}“ gewonnen?</p>${pick('by')}${end(b('by','Keiner, nächste Runde',-1,'ghost'))}`},

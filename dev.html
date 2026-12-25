@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Testraum · Spieleabend</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1c2a3a">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@700;800;900&family=Nunito:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1c2a3a;--fl:#27394d;--li:#3d5570;--tx:#f1f6fb;--ge:#ffd23f;--gu:#4fd08a;--ro:#ff7d86}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 16px/1.4 Nunito,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2{font:900 30px/1.05 Grandstander,Nunito,sans-serif;margin:0}h2{font-size:22px}p{margin:0}
+button,select{font:800 16px/1.15 Nunito,sans-serif;color:inherit;min-height:46px;border:0;border-radius:13px;background:var(--li);padding:8px 14px;touch-action:manipulation;cursor:pointer}
+select{width:100%;appearance:none;-webkit-appearance:none;background:#fff;color:#1c2a3a;font-size:17px}
+button.h{background:var(--ge);color:#2c1a00}button[aria-pressed=true]{background:var(--gu);color:#06281a}button.x[aria-pressed=true]{background:var(--ro);color:#3a0008}button:disabled{opacity:.4}
+:focus-visible{outline:3px solid var(--ge);outline-offset:2px}
+main{max-width:1500px;margin:auto;padding:14px 12px 40px;display:grid;gap:14px}
+.z{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.z>*{flex:1 1 auto}.z>b{flex:0 0 auto}
+.pa{background:var(--fl);border-radius:20px;padding:14px;display:grid;gap:11px}
+#nz,#tz{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}#tz{grid-template-columns:repeat(4,minmax(0,1fr))}#nz b,#tz b{grid-column:1/-1;margin-bottom:-3px}#nz button,#tz button{padding:4px 2px;font-size:15px}
+#st{position:sticky;top:0;z-index:9;background:#111c28;border-radius:14px;padding:9px 13px;font-weight:800;display:flex;justify-content:space-between;gap:12px;box-shadow:0 3px 0 #0004}#st span:last-child{color:var(--ge);text-align:right}
+#hs{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px;align-items:start}
+.ha{position:relative;display:grid;gap:4px}.ha>.r{position:relative;width:100%;aspect-ratio:390/740;border-radius:15px;overflow:hidden;background:#000;box-shadow:0 0 0 3px var(--li)}.ha iframe{position:absolute;left:0;top:0;width:390px;height:740px;border:0;transform-origin:0 0;background:#d42c43}
+.ha>.r>button{position:absolute;inset:0;background:none;border-radius:0;padding:0}.ha.gr{grid-column:1/-1;order:-1;max-width:430px;width:100%;margin:auto}.ha.gr>.r>button{display:none}.ha.gr>.r{border-radius:24px;box-shadow:0 0 0 4px var(--ge)}
+.ha b{font:800 15px/1.2 Grandstander,sans-serif;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ha b small{font:700 13px Nunito,sans-serif;opacity:.85}.ha.off .r{box-shadow:0 0 0 3px var(--ro)}.ha.off iframe{filter:grayscale(.8) brightness(.7)}
+@media(min-width:900px){#hs{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.ha.gr{grid-column:auto;order:0;margin:0}}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}#er li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;background:#0002;border-radius:10px;padding:7px 10px;font-weight:700}.ok{color:var(--gu)}.no{color:var(--ro)}#er small{grid-column:2/-1;font-weight:500;overflow-wrap:anywhere}
+#lo{font-size:14px;max-height:260px;overflow:auto}.hin{font-size:15px;opacity:.88}.co{font:900 38px/1 Grandstander,sans-serif;letter-spacing:.06em}a{color:var(--ge)}
+#qr svg{width:170px;background:#fff;border-radius:12px;display:block}
+</style>
+</head>
+<body>
+<main>
+<div><h1>Testraum</h1><p class="hin">Nur zum Ausprobieren der Online-Spiele: Alle Handys laufen auf dieser Seite, die Bots spielen von allein.</p></div>
+<div id="st"><span id="s1">Wird aufgebaut …</span><span id="s2"></span></div>
+<div class="pa">
+ <select id="sp" aria-label="Spiel"></select>
+ <div class="z"><button class="h" id="go">Spiel starten</button><button id="nx">Nächstes Spiel</button><button id="ab">In den Raum</button></div>
+ <div class="z" id="nz"><b>Wie viele Handys?</b></div>
+ <div class="z" id="tz"><b>Tempo der Bots</b></div>
+</div>
+<div class="pa" id="ein"><h2 id="en"></h2><div class="z"><button id="b1"></button><button id="b2" class="x"></button><button id="b3">Tab zu und wieder auf</button></div><p class="hin">Tippe unten auf ein kleines Handy, um es groß zu machen. Im großen kannst du selbst spielen.</p></div>
+<div id="hs"></div>
+<div class="pa"><h2>Schlechtes Internet</h2><div class="z"><button id="w1" class="x" aria-pressed="false">Langsames Netz</button><button id="w2" class="x" aria-pressed="false">Wackel-WLAN</button><button id="w3">Host 30 Sekunden weg</button></div><p class="hin">Beim Wackel-WLAN fliegt immer wieder ein Handy kurz aus dem Netz. Alle müssen trotzdem im Spiel bleiben.</p></div>
+<div class="pa"><h2>Alles durchtesten</h2><p class="hin">Die Bots spielen jedes Spiel einmal in Kurzform durch und prüfen, ob am Ende alle Handys dasselbe zeigen.</p><button class="h" id="al">Test starten</button><ul id="er"></ul></div>
+<div class="pa"><h2>Mit echten Handys</h2><p class="hin" id="et">Bis jetzt läuft alles nur auf dieser Seite. Hier kommen die Bots in einen echten Raum, und du kannst mit deinem Handy dazukommen.</p><div class="z"><button id="ec" aria-pressed="false">Echtes Netz benutzen</button><button id="vt">Verbindung prüfen</button></div><div id="qr"></div><ul id="vl"></ul></div>
+<div class="pa"><h2>Protokoll</h2><ul id="lo"></ul></div>
+</main>
+<script>
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),w8=ms=>new Promise(r=>setTimeout(r,ms)),NA=['André','Mia','Jonas','Lena','Maximilian','Tim','Sophie','Ben'];
+let H=[],anz=+(new URLSearchParams(location.search).get('n')||6),tempo=1,gross=0,CODE='',lauf=0,test=0,fehler=[],bau=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),log=(t,c='')=>{const l=document.createElement('li');l.className=c;l.textContent=new Date().toLocaleTimeString('de-DE')+'  '+t;$('lo').prepend(l);while($('lo').children.length>80)$('lo').lastChild.remove()};
+/* ---------- Netz im Browser: verhält sich wie der echte Vermittler ---------- */
+const NETZ=window.NETZ={lokal:true,lahm:false,ret:new Map,links:new Set,
+ ba:l=>l.o.sub.slice(0,-1),an(l,t,d,r){const j=Date.now(),z=Math.max(j+(this.lahm?150+rnd(950):8+rnd(30)),l.z||0);l.z=z;setTimeout(()=>{if(this.links.has(l)&&l.on)l.rein(t,d,r)},z-j)},
+ auf(l){const h=H[l.h];if(!h||h.aus||this.links.has(l))return;this.links.add(l);setTimeout(()=>{if(!this.links.has(l))return;l.auf_();for(const[t,d]of this.ret)if(t.startsWith(this.ba(l)))this.an(l,t,d,1)},40)},
+ zu(l){this.links.delete(l)},
+ ab(l){if(!this.links.delete(l))return;const t=l.o.willT,d=new Uint8Array(l.o.will);setTimeout(()=>{if(![...this.links].some(x=>x.o.willT===t))this.pub(l,t,d,1)},700);try{l.ab_()}catch{}},
+ pub(l,t,d,r){const b=new Uint8Array(d);if(r){if(b.length)this.ret.set(t,b);else this.ret.delete(t)}for(const x of this.links)if(t.startsWith(this.ba(x)))this.an(x,t,b,0)}};
+/* ---------- Handys ---------- */
+const D=h=>{try{return h?.f.contentWindow.__dev}catch{}},doc=h=>h.f.contentDocument;
+const uns=('abcde'+Math.random().toString(36).slice(2)).slice(-5);
+function neuH(i){const e=document.createElement('div');e.className='ha'+(i===gross?' gr':'');e.innerHTML=`<div class="r"><iframe title="Handy ${NA[i]}"></iframe><button aria-label="${NA[i]} groß machen"></button></div><b></b>`;$('hs').append(e);
+ const h={i,e,f:e.querySelector('iframe'),bot:true,aus:false,t:0,mem:{}};e.querySelector('button').onclick=()=>{gross=i;H.forEach(x=>x.e.classList.toggle('gr',x.i===gross));mass();knoepfe();if(innerWidth<900)$('ein').scrollIntoView({behavior:'smooth'})};return h}
+const lade=h=>new Promise(r=>{h.f.onload=()=>{const w=h.f.contentWindow;w.addEventListener('error',e=>{fehler.push(e.message);log(`${NA[h.i]}: ${e.message} (Zeile ${e.lineno})`,'no')});w.addEventListener('unhandledrejection',e=>{fehler.push(String(e.reason));log(`${NA[h.i]}: ${e.reason}`,'no')});const W=w.WebSocket;w.WebSocket=function(u,p){if(h.aus)throw new Error('offline');return new W(u,p)};r()};h.f.src=`online.html?dev=${uns}${h.i}&v=${Date.now()}`});
+const mass=()=>{for(const h of H){const r=h.f.parentNode;h.f.style.transform=`scale(${r.clientWidth/390})`}};addEventListener('resize',mass);
+async function aufbau(){const my=++bau;lauf=0;for(const h of H)for(const l of D(h)?.R?.links||[])try{l.stop()}catch{}H=[];$('hs').innerHTML='';NETZ.ret.clear();NETZ.links.clear();$('s1').textContent='Wird aufgebaut …';if(gross>=anz)gross=0;
+ for(let i=0;i<anz;i++)H.push(neuH(i));mass();knoepfe();CODE=Array.from({length:5},()=>'ABCDEFGHKLMNPRSTUWXYZ'[rnd(21)]).join('');
+ for(const h of H){await lade(h);if(my!==bau)return;await D(h).auf(NA[h.i],h.i,CODE,h.i===0);if(my!==bau)return;if(h.i===0)await w8(150)}
+ if(!$('sp').options.length)for(const[k,g]of Object.entries(D(H[0]).G))$('sp').add(new Option(g.t,k));
+ for(let k=0;k<60&&(D(H[0]).list().length<anz);k++)await w8(100);lauf=1;log(`${anz} Handys sind im Raum ${CODE}`,'ok');echt()}
+function klick(h,s,alle){const L=[...doc(h).querySelectorAll(s)].filter(e=>!e.disabled);const e=alle?L[rnd(L.length)]:L[0];if(!e)return false;e.dispatchEvent(new(h.f.contentWindow.MouseEvent)('click',{bubbles:true,cancelable:true}));return true}
+const los=async(k,opt={})=>{const d=D(H[0]);if(!d)return false;if(d.S.v!=='lobby'){d.commit({v:'lobby',host:d.S.host,raus:d.S.raus,o:d.S.o,ab:d.S.ab});await w8(250)}d.commit({...d.copy(d.S),o:{...d.S.o,...opt,g:k}});await w8(200);return klick(H[0],'[data-a=begin]')};
+function offline(h,an){if(h.aus===an)return;h.aus=an;const d=D(h),w=h.f.contentWindow;if(an){for(const l of d?.R?.links||[])NETZ.lokal?NETZ.ab(l):l.ws?.close();log(NA[h.i]+' ist offline')}else{w.dispatchEvent(new w.Event('online'));log(NA[h.i]+' ist wieder da')}h.e.classList.toggle('off',an);knoepfe()}
+async function neustart(h){log(`${NA[h.i]} macht den Tab zu und wieder auf`);for(const l of D(h)?.R?.links||[])NETZ.lokal?NETZ.ab(l):l.ws?.close();h.aus=false;h.e.classList.remove('off');h.f.src='about:blank';await w8(1200);await lade(h);knoepfe()}
+/* ---------- Bots ---------- */
+const WB='Apfel Affe Auto Aachen|Banane Bär Berlin Bagger|Chips Clown Chile Chor|Döner Dachs Dortmund Donau|Esel Eis Essen Eimer|Fisch Fuchs Frankreich Feile|Giraffe Gurke Gitarre Genf|Hund Hammer Hamburg Honig|Igel Italien Insel Ilse|Jaguar Joghurt Japan Jonas|Katze Käse Köln Kiwi|Löwe Lampe Lahr Laura|Maus Messer München Milch|Nashorn Nudel Neckar Nina|Oma Ofen Orange Oslo|Pinguin Pizza Polen Paul|Qualle Quark Quelle Quito|Rakete Reis Rhein Robin|Schaf Suppe Spanien Säge|Tiger Tomate Tasse Türkei|Uhu Ulm Ungarn Uhr|Vogel Vanille Venedig Vase|Wal Waffel Wien Wolke|Xylofon Xanten|Yak Yoga|Zebra Zange Zimt Zürich'.split('|').map(x=>x.split(' ')),
+SA=['Ein Pinguin auf dem Skateboard','Etwas zum Umrühren','Ein sehr alter Hut','Oma tanzt im Regen','Ein kleiner Vogel','Eine Kartoffel mit Brille','Das ist ein Werkzeug','Ein Schneemann im Freibad','Zebra','Pizza','Tiger','Spinne','Schokolade','Berlin'],
+zug=[[[25,75],[25,40],[50,18],[75,40],[75,75],[25,75]],[...Array(13)].map((_,i)=>[50+28*Math.cos(i*.52),50+28*Math.sin(i*.52)]),[[20,60],[35,30],[50,60],[65,30],[80,60]],[[50,20],[50,80]],[[25,50],[75,50]]];
+const tippe=(h,s,v)=>{const e=doc(h).querySelector(s);if(!e)return;e.value=v;e.dispatchEvent(new(h.f.contentWindow.Event)('input',{bubbles:true}))},ze=(h,e,t,x,y)=>e.dispatchEvent(new(h.f.contentWindow.PointerEvent)(t,{pointerId:7,clientX:x,clientY:y,bubbles:true,cancelable:true}));
+function male(h){const c=doc(h).querySelector('#cv'),r=c.getBoundingClientRect(),z=zug[rnd(zug.length)],s=.4+Math.random()*.6,dx=rnd(30)*(1-s)*2,dy=rnd(30)*(1-s)*2,p=([x,y])=>[r.left+r.width*(x*s+dx)/100,r.top+r.height*(y*s+dy)/100];klick(h,'[data-a=col]',1);klick(h,'[data-a=wzg][data-v=p]');ze(h,c,'pointerdown',...p(z[0]));for(let i=1;i<z.length;i++)for(let k=1;k<=5;k++){const a=p(z[i-1]),b=p(z[i]);ze(h,c,'pointermove',a[0]+(b[0]-a[0])*k/5,a[1]+(b[1]-a[1])*k/5)}ze(h,c,'pointerup',...p(z[z.length-1]))}
+/* ein Zug eines Bots, gibt die Bedenkzeit bis zum nächsten zurück (in Sekunden) */
+function bot(h){const d=D(h),S=d?.S;if(!d?.R||S.v==='lobby'||h.aus)return .5;const q=s=>doc(h).querySelector(s),i=d.myI(),p=Math.random();if(i<0)return 1;
+ const lot=doc(h).querySelector('[data-a=lobby]');if(S.over)return 1;
+ if(S.v==='ludo'){if(klick(h,'#die[data-a=roll]'))return .6;return klick(h,'.tk.can',1)?.8:.25}
+ if(S.v==='mau'||S.v==='bunt'){if(q('[data-a=letzte]'))return klick(h,'[data-a=letzte]'),.6;if(q('[data-a=erwischt]')&&p<.5)return klick(h,'[data-a=erwischt]'),.6;if(klick(h,'[data-a=wish]',1))return 1;if(S.pl[S.cur]!==d.me.id)return .3;const m=q('[data-a=mau]:not([disabled])');if(m&&m.getAttribute('aria-pressed')!=='true'&&p<.75){klick(h,'[data-a=mau]');return .3}if(klick(h,'.hand [data-a=card]',1))return 1;return klick(h,'[data-a=pass]')||klick(h,'#ctl [data-a=draw]')?1:.4}
+ if(q('#hold')&&q('#nx[disabled]')){const e=q('#hold');ze(h,e,'pointerdown',5,5);ze(h,e,'pointerup',5,5);return .6}
+ if(klick(h,'[data-a=ok]'))return 1;
+ if(S.v==='panto'||S.v==='sag'){if(klick(h,'[data-a=tlos]'))return 2;if(q('[data-a=tja]')){p<.7?klick(h,'[data-a=tja]',1):klick(h,'[data-a=tweg]');return 2.4}if(q('[data-a=tfoul]'))return p<.04&&klick(h,'[data-a=tfoul]'),2}
+ if(S.v==='bombe'&&klick(h,'[data-a=bpass]'))return 1.5;
+ if(q('#q0')){[`Was isst ${NA[i]} am liebsten?`,'Pizza','Fisch','Kohl'].forEach((t,k)=>tippe(h,'#q'+k,t));klick(h,'[data-a=qs]');return 1}
+ if(q('#t0')){['Ich war schon in Rom','Ich kann jonglieren','Ich habe ein Pony'].forEach((t,k)=>tippe(h,'#t'+k,t));klick(h,'[data-a=lg]');return 1}
+ if(S.v==='memo'){if(S.cur!==i||S.op.length>1)return .4;const f=S.cs.map((_,k)=>k).filter(k=>!(S.ow[k]>=0)&&!S.op.includes(k)),t=S.op.length&&p<.6?f.find(k=>S.cs[k]===S.cs[S.op[0]]):undefined;klick(h,`[data-a=flip][data-v="${t??f[rnd(f.length)]}"]`);return .8}
+ if(S.v==='wer'&&S.ph==='play'){if(S.cur===i&&q('[data-a=wrat]')&&p<.3){tippe(h,'#ti',S.fig[i]);klick(h,'[data-a=wrat]')}else if(S.cur===i)klick(h,'[data-a=wnext]');return 1.6}
+ if(q('[data-a=guess]')){tippe(h,'#ti',p<.2?S.wo:SA[rnd(SA.length)].split(' ').pop());klick(h,'[data-a=guess]');return 2.5}
+ if(q('#cv.mal')&&d.got()[d.me.id]===undefined){h.st=h.sk===d.K()?h.st+1:1;h.sk=d.K();if(q('[data-a=fin]')&&h.st>4){klick(h,'[data-a=fin]');return 1}if(h.st<14)male(h);return .8}
+ if(q('[data-a=slf]')){const l=(q('.lett')?.textContent||'A').trim(),W=WB.find(x=>x[0][0]===l)||[l+'aba'];h.sl=h.sk===d.K()?h.sl+1:0;h.sk=d.K();if(h.sl<5){tippe(h,'#sl'+h.sl,p<.85?W[rnd(W.length)]:'');return 1.2}for(let k=0;k<5;k++)if(!q('#sl'+k).value)tippe(h,'#sl'+k,W[rnd(W.length)]);klick(h,'[data-a=slf]');return 1}
+ if(q('#ti')&&q('[data-a=txt]')){tippe(h,'#ti',S.v==='schaetz'?String(1+rnd(p<.5?200:2200)):S.v==='wer'?['Batman','Pippi Langstrumpf','Shrek','Oma'][rnd(4)]:SA[S.v==='gleich'?8+rnd(6):rnd(SA.length)]+(S.v==='bluff'?', nur kleiner':''));klick(h,'[data-a=txt]');return 1}
+ if(q('#bz')){if(q('#bz').textContent==='JETZT!'||p<.01)ze(h,q('#bz'),'pointerdown',5,5);return .12}
+ if(q('[data-a=ord]:not([disabled])'))return klick(h,'[data-a=ord]',1),.5;
+ if(S.v==='quiz'&&p<.6&&klick(h,'.qa [data-a=ans][data-v="0"]'))return 1;if(S.v==='lawine'&&S.in)return klick(h,`[data-a=ans][data-v="${p<.72?1:0}"]`),1.5;
+ if(klick(h,'[data-a=ans],[data-a=wort]',1))return 1;
+ if(d.chef()===d.me.id&&h.nk!==d.K()+S.st+S.ch){h.nk=d.K()+S.st+S.ch;return 2.2}
+ if(d.chef()===d.me.id&&klick(h,'#body [data-a=next]'))return 1;
+ return .3}
+setInterval(()=>{if(!lauf||!tempo)return;const t=Date.now();for(const h of H)if(h.bot&&t>h.t){let s=.5;try{s=bot(h)}catch(e){log(`Bot ${NA[h.i]}: ${e.message}`,'no');fehler.push('Bot: '+e.message)}h.t=t+s*1000*[0,1.7,1,.22][tempo]*(.6+Math.random()*.8)}},90);
+/* ---------- Anzeige ---------- */
+setInterval(()=>{const d=D(H[0]);if(!d||!lauf)return;const S=d.S,g=d.G[S.v];$('s1').textContent=S.v==='lobby'?`Raum ${CODE}, alle warten`:g.t+(S.over?': fertig':S.n>1?`: ${S.rd+1} von ${S.n}`:'');const c=d.chef(),L=d.list();$('s2').textContent='Host: '+(L.find(p=>p.id===c)?.n||'?');H.forEach(h=>{const x=D(h),me=x?.me.id,s=S.pl?.indexOf(me)??-1;h.e.querySelector('b').innerHTML=esc(NA[h.i])+` <small>${h.aus?'offline':me===c?'Host':h.bot&&tempo?'Bot':'du'}</small>`})},400);
+function knoepfe(){const h=H[gross];$('en').textContent='Handy von '+NA[gross];if(h){$('b1').textContent=h.bot?'Hier spiele ich selbst':'Wieder den Bot spielen lassen';$('b1').setAttribute('aria-pressed',!h.bot);$('b2').textContent=h.aus?'Wieder online':'Offline schalten';$('b2').setAttribute('aria-pressed',h.aus)}
+ document.querySelectorAll('#nz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===anz));document.querySelectorAll('#tz button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===tempo))}
+for(let n=2;n<9;n++){const b=document.createElement('button');b.textContent=n;b.dataset.n=n;b.onclick=()=>{anz=n;test=0;aufbau()};$('nz').append(b)}
+['Pause','Gemütlich','Normal','Schnell'].forEach((t,n)=>{const b=document.createElement('button');b.textContent=t;b.dataset.n=n;b.onclick=()=>{tempo=n;knoepfe()};$('tz').append(b)});
+$('b1').onclick=()=>{H[gross].bot=!H[gross].bot;knoepfe()};$('b2').onclick=()=>offline(H[gross],!H[gross].aus);$('b3').onclick=()=>neustart(H[gross]);
+$('go').onclick=async()=>{test=0;if(!await los($('sp').value))log('Dafür sind es zu wenige oder zu viele Handys.','no')};
+$('nx').onclick=()=>{const s=$('sp');s.selectedIndex=(s.selectedIndex+1)%s.options.length;$('go').click()};
+$('ab').onclick=()=>{test=0;const d=D(H[0]);d.commit({v:'lobby',host:d.S.host,raus:d.S.raus,o:d.S.o,ab:d.S.ab})};
+$('w1').onclick=e=>{NETZ.lahm=!NETZ.lahm;e.target.setAttribute('aria-pressed',NETZ.lahm)};
+let wak=0;$('w2').onclick=e=>{wak=wak?0:Date.now();e.target.setAttribute('aria-pressed',!!wak)};
+setInterval(()=>{if(!wak||!lauf||Date.now()<wak||H.some(h=>h.aus))return;const h=H[rnd(H.length)];offline(h,true);setTimeout(()=>offline(h,false),1500+rnd(9000));wak=Date.now()+9000+rnd(5000)},500);
+$('w3').onclick=()=>{const d=D(H[0]),h=H.find(x=>D(x)?.me.id===d.chef())||H[0];offline(h,true);setTimeout(()=>offline(h,false),30000)};
+/* ---------- Alles durchtesten ---------- */
+const KURZ={quiz:{rq:8,qt:'mix'},panto:{pz:9,pw:1},sag:{pz:9,pw:1},maler:{rm:1,mz:18},lawine:{rv:3},bombe:{bo:5,bf:0},hoch:{rh:3},bluff:{rb:4},gleich:{rg:6},oder:{ro:8},schaetz:{rs:6},stadt:{rl:2},mehr:{rw:8},eher:{re:8},memo:{rk:12},blitz:{rf:5},schnick:{rx:5},ludo:{t:1},mau:{k:5},bunt:{bk:7}};
+async function einTest(k){const d=D(H[0]),g=d.G[k];fehler=[];const t0=Date.now();if(!await los(k,KURZ[k]))return{k,ok:null,t:0,m:`Geht nicht mit ${anz} Handys`};let q=-1,z=Date.now();for(;;){await w8(250);if(!test)return null;const s=D(H[0])?.S;if(!s||s.v==='lobby'&&Date.now()-t0>4000)return{k,ok:0,t:Date.now()-t0,m:'Spiel wurde abgebrochen'};if(s.q!==q){q=s.q;z=Date.now()}if(s.over)break;if(Date.now()-z>70000)return{k,ok:0,t:Date.now()-t0,m:`Hängt fest (Runde ${s.rd+1}, ${s.ph})`};if(Date.now()-t0>6e5)return{k,ok:0,t:Date.now()-t0,m:'Dauert zu lange'}}
+ for(let i=0;i<60&&H.some(h=>h.aus);i++)await w8(250);await w8(NETZ.lahm?4500:wak?3000:1500);const A=H.filter(h=>!h.aus).map(h=>{const s=D(h)?.S;return JSON.stringify([s?.gid,s?.sc,s?.win,s?.over])}),gl=new Set(A).size===1,sieg=!!doc(H[0]).querySelector('[data-a=begin]');return{k,ok:gl&&sieg&&!fehler.length?1:0,t:Date.now()-t0,m:[gl?'':'Handys zeigen Verschiedenes',sieg?'':'Kein Ende zu sehen',...new Set(fehler)].filter(Boolean).join(', ')}}
+$('al').onclick=async()=>{if(test){test=0;$('al').textContent='Test starten';return}const my=test=Date.now(),alt=tempo;tempo=3;H.forEach(h=>h.bot=true);knoepfe();$('al').textContent='Test anhalten';$('er').innerHTML='';window.ERG=[];const nur=new URLSearchParams(location.search).get('nur')?.split(',');for(const k of Object.keys(D(H[0]).G)){if(nur&&!nur.includes(k))continue;$('sp').value=k;const r=await einTest(k);if(!r||test!==my)break;ERG.push(r);const l=document.createElement('li');l.innerHTML=`<span class="${r.ok?'ok':r.ok===0?'no':''}">${r.ok?'✓':r.ok===0?'✗':'–'}</span><span>${esc(D(H[0]).G[k].t)}</span><span>${Math.round(r.t/1000)} s</span>${r.m?`<small>${esc(r.m)}</small>`:''}`;$('er').append(l)}
+ if(test===my){test=0;log(`Test fertig: ${ERG.filter(r=>r.ok).length} von ${ERG.filter(r=>r.ok!==null).length} Spielen in Ordnung`,'ok')}tempo=alt;knoepfe();$('al').textContent='Test starten';window.FERTIG=1};
+/* ---------- Echtes Netz ---------- */
+const RELAIS=['broker.hivemq.com:8884/mqtt','broker.emqx.io:8084/mqtt','mqtt.eclipseprojects.io:443/mqtt','test.mosquitto.org:8081/mqtt'];
+function echt(){$('ec').setAttribute('aria-pressed',!NETZ.lokal);$('ec').textContent=NETZ.lokal?'Echtes Netz benutzen':'Echtes Netz ist an';const u=location.href.split(/[?#]/)[0].replace(/dev\.html$/,'online.html')+'#'+CODE;$('et').textContent=NETZ.lokal?'Bis jetzt läuft alles nur auf dieser Seite. Hier kommen die Bots in einen echten Raum, und du kannst mit deinem Handy dazukommen.':'Scanne den Code mit einem anderen Handy, dann spielst du mit den Bots zusammen. Wähle vorher höchstens 7 Handys, damit noch Platz ist.';$('qr').innerHTML=NETZ.lokal?'':`<p class="co">${CODE}</p><p><a href="${esc(u)}" target="_blank" rel="noopener">In neuem Tab mitspielen</a></p>`;if(!NETZ.lokal){const q=D(H[0])&&H[0].f.contentWindow.qrcode;if(q){const x=q(0,'M');x.addData(u);x.make();const n=x.getModuleCount();let p='';for(let y=0;y<n;y++)for(let a=0;a<n;a++)if(x.isDark(y,a))p+=`M${a} ${y}h1v1h-1z`;$('qr').insertAdjacentHTML('afterbegin',`<svg viewBox="-1 -1 ${n+2} ${n+2}" role="img" aria-label="QR-Code zum Raum" shape-rendering="crispEdges"><path d="${p}" fill="#1c2a3a"/></svg>`)}}}
+$('ec').onclick=()=>{NETZ.lokal=!NETZ.lokal;test=0;aufbau()};
+$('vt').onclick=()=>{$('vl').innerHTML='';for(const u of window.BROKERS||RELAIS.map(x=>'wss://'+x)){const l=document.createElement('li'),t=Date.now();const n=u.replace(/^wss?:\/\//,'').split(/[:/]/)[0];l.textContent=n+' …';$('vl').append(l);let f=0;const e=(o,m)=>{if(f)return;f=1;l.className=o?'ok':'no';l.textContent=`${o?'✓':'✗'} ${n}: ${m}`;try{w.close()}catch{}};let w;try{w=new WebSocket(u,'mqtt');w.onopen=()=>e(1,`erreichbar, ${Date.now()-t} ms`);w.onerror=()=>e(0,'nicht erreichbar')}catch{e(0,'nicht erreichbar')}setTimeout(()=>e(0,'keine Antwort'),8000)}};
+if(crypto?.subtle)aufbau();else $('s1').textContent='Bitte über die GitHub-Adresse mit https öffnen.';
+</script>
+</body>
+</html>
